@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Auto Messenger</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <div class="logo-box">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h1>Auto Messenger</h1>
+            <p>Automate personalized WhatsApp campaigns</p>
+        </header>
+
+        <div class="app-grid">
+            <!-- Left Column: Settings & Input -->
+            <section class="left-panel">
+                <div class="card file-upload-card" id="drop-zone">
+                    <input type="file" id="excel-file" accept=".xlsx, .xls" hidden>
+                    <div class="upload-content">
+                        <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                        <h3>Upload Excel File</h3>
+                        <p>Drag & drop or <span class="highlight">browse</span></p>
+                        <span class="file-name" id="file-name-display">No file selected</span>
+                    </div>
+                </div>
+
+                <div class="card message-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-message"></i>
+                        <h3>Message Template</h3>
+                    </div>
+                    <textarea id="message-text"
+                        placeholder="Hey! We noticed you run {{Name}} in {{Search City}}...
+Use placeholders like {{Name}}, {{Search City}}, {{Search Category}}, {{Website}}, {{Location}} based on Excel columns."></textarea>
+                </div>
+
+                <button class="primary-btn pulse disabled" id="preview-btn">
+                    PREVIEW & LOAD DATA
+                </button>
+            </section>
+
+            <!-- Right Column: Status & Execution -->
+            <section class="right-panel">
+                <!-- QR Code / Auth State -->
+                <div class="card auth-card" id="auth-section">
+                    <div class="auth-header">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>WhatsApp Connection</h3>
+                        <span class="status-badge offline" id="connection-status">Disconnected</span>
+                        <button id="logout-btn" class="action-btn"
+                            style="display: none; padding: 4px 8px; font-size: 12px; margin-left: 10px; background: #dc3545;">Logout</button>
+                    </div>
+
+                    <div class="qr-container" id="qr-container">
+                        <div class="loader-spinner" id="qr-loader"></div>
+                        <img id="qr-image" alt="Scan QR via WhatsApp" style="display: none;">
+                        <p class="qr-instruction" id="qr-instruction">Initializing WhatsApp...</p>
+                    </div>
+                    <div class="success-container" id="success-container" style="display: none;">
+                        <i class="fa-solid fa-circle-check auth-success-icon"></i>
+                        <p>Authenticated Successfully!</p>
+                    </div>
+                </div>
+
+                <!-- Campaign Stats & Execution -->
+                <div class="card campaign-card" id="campaign-section">
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <span class="stat-number" id="stat-total">0</span>
+                            <span class="stat-label">Valid Contacts</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="stat-sent">0</span>
+                            <span class="stat-label">Sent</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number error" id="stat-failed">0</span>
+                            <span class="stat-label">Failed</span>
+                        </div>
+                    </div>
+
+                    <button class="action-btn disabled" id="start-btn">
+                        <i class="fa-solid fa-paper-plane"></i> START CAMPAIGN
+                    </button>
+                    <button class="action-btn" id="download-failed-btn"
+                        style="display: none; background-color: #fca5a5; color: #7f1d1d; margin-top: 10px;">
+                        <i class="fa-solid fa-file-excel"></i> Download Failed (Excel)
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Terminal Output -->
+        <section class="terminal-card">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">Execution Log</span>
+            </div>
+            <div class="terminal-body" id="terminal-log">
+                <div class="log-line info">[System] Waiting for user actions...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
